@@ -142,42 +142,57 @@ void inicializarVetor(Terrenos ***terreno){
     }
 }
 
-void criarTerreno (Terrenos **terreno){
-    int i;
-    FILE *db = fopen("entrada.db","rt");
+void criarTerreno(Terrenos **terreno){
+    int i, k;
+    int novoID;
 
-    if(db == NULL){
-        printf("Erro ao abrir arquivo!\n");
-        return;
+    printf("ID: ");
+    scanf("%d%*c", &novoID);
+
+    for(k = 0; k < 100; k++){
+        if(terreno[k] != NULL && terreno[k]->id == novoID){
+            printf("ID já existente!\n");
+            return;
+        }
     }
 
-    for(i=0; i<100; i++){
-        if(terreno[i] == NULL) break;
+    for(i = 0; i < 100; i++){
+        if(terreno[i] == NULL)
+            break;
     }
 
-    if(i==100){
-        fclose(db);
+    if(i == 100){
+        printf("Limite de terrenos atingido!\n");
         return;
     }
 
     terreno[i] = malloc(sizeof(Terrenos));
+    terreno[i]->id = novoID;
 
-    fscanf(db,"%d%*c", &(terreno[i]->id));
-    fscanf(db,"%[^\n]%*c", terreno[i]->dono.nome);
-    fscanf(db,"%[^\n]%*c", terreno[i]->dono.cpf);
-    fscanf(db,"%d%d%d%*c", &(terreno[i]->dono.data_nascimento.dia),
-                           &(terreno[i]->dono.data_nascimento.mes),
-                           &(terreno[i]->dono.data_nascimento.ano));
-    fscanf(db,"%[^\n]%*c", terreno[i]->dono.telefone);
-    fscanf(db,"%d%d%d%*c", &(terreno[i]->data_compra.dia),
-                           &(terreno[i]->data_compra.mes),
-                           &(terreno[i]->data_compra.ano));
-    fscanf(db,"%f%f%f%f", &(terreno[i]->largura),
-                          &(terreno[i]->comprimento),
-                          &(terreno[i]->area),
-                          &(terreno[i]->preco_m2));
+    printf("Nome do dono:");
+    scanf("%[^\n]%*c", terreno[i]->dono.nome);
+    printf("CPF do dono:");        scanf("%[^\n]%*c", terreno[i]->dono.cpf);
+    printf("Data de nascimento do dono, Dia Mes e Ano:");
+    scanf("%d%d%d%*c", &(terreno[i]->dono.data_nascimento.dia),
+                       &(terreno[i]->dono.data_nascimento.mes),
+                       &(terreno[i]->dono.data_nascimento.ano));
+    printf("Numero de telefone do dono:");
+    scanf("%[^\n]%*c", terreno[i]->dono.telefone);
+    printf("Data de compra do terreno, Dia Mes e Ano:");
+    scanf("%d%d%d%*c",&(terreno[i]->data_compra.dia),
+                      &(terreno[i]->data_compra.mes),
+                      &(terreno[i]->data_compra.ano));
+    printf("Largura do terreno:");
+    scanf("%f%*c", &(terreno[i]->largura));
+    printf("Comprimento do terreno:");
+    scanf("%f%*c", &(terreno[i]->comprimento));
+    printf("Area do terreno:");
+    scanf("%f%*c", &(terreno[i]->area));
+    printf("Preco por m2 do terreno:");
+    scanf("%f%*c", &(terreno[i]->preco_m2));
+         
 
-    fclose(db);
+    printf("\nTerreno criado com sucesso!\n");
 }
 
 void deletarTerreno (Terrenos **terreno){
