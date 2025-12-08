@@ -151,7 +151,7 @@ void criarTerreno(Terrenos **terreno){
 
     for(k = 0; k < 100; k++){
         if(terreno[k] != NULL && terreno[k]->id == novoID){
-            printf("ID já existente!\n");
+            printf("ID ja existente!\n");
             return;
         }
     }
@@ -171,7 +171,8 @@ void criarTerreno(Terrenos **terreno){
 
     printf("Nome do dono:");
     scanf("%[^\n]%*c", terreno[i]->dono.nome);
-    printf("CPF do dono:");        scanf("%[^\n]%*c", terreno[i]->dono.cpf);
+    printf("CPF do dono:");        
+    scanf("%[^\n]%*c", terreno[i]->dono.cpf);
     printf("Data de nascimento do dono, Dia Mes e Ano:");
     scanf("%d%d%d%*c", &(terreno[i]->dono.data_nascimento.dia),
                        &(terreno[i]->dono.data_nascimento.mes),
@@ -208,7 +209,7 @@ void deletarTerreno (Terrenos **terreno){
             return;
         }
     }
-    printf("Terreno não encontrado.\n");
+    printf("Terreno nao encontrado.\n");
 }
 
 void mostrarTerreno (Terrenos **terreno, int id){
@@ -232,11 +233,11 @@ void mostrarTerreno (Terrenos **terreno, int id){
                    terreno[i]->data_compra.dia,
                    terreno[i]->data_compra.mes,
                    terreno[i]->data_compra.ano);
-    printf("Dimensões:\n");
+    printf("Dimensoes:\n");
     printf("Largura: %.2f\n", terreno[i]->largura);
     printf("Comprimento: %.2f\n", terreno[i]->comprimento);
-    printf("Área: %.2f\n", terreno[i]->area);
-    printf("Preço por m²: %.2f\n", terreno[i]->preco_m2);
+    printf("Area: %.2f\n", terreno[i]->area);
+    printf("Preco por m2: %.2f\n", terreno[i]->preco_m2);
 
     printf("=====================================\n");
 }
@@ -253,7 +254,7 @@ void editarTerreno (Terrenos **terreno, int id){
     }
 
     while(1){
-        printf("Qual informação voce desja editar:\n");
+        printf("Qual informacao voce deseja editar:\n");
         printf("1- Dono\n");
         printf("2- Data de Compra\n");
         printf("3- Largura\n");
