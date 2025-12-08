@@ -1,5 +1,5 @@
 Projeto 2: Banco de Dados de Terrenos.
-Alunos : Henrique Brás, César Oliveira e Gabriel Santiago.
+Alunos : Henrique Braz, César Oliveira e Gabriel Santiago.
 
 Projeto na linguagem C para gerenciamento de terrenos, desenvolvido como parte da matéria de Introdução à Programação.  
 O programa permite criar, editar, visualizar e carregar terrenos a partir de arquivos, garantindo que IDs duplicados não sejam criados. Ele fornece um menu interativo para que o usuário possa gerenciar os terrenos de forma prática e organizada diretamente pelo terminal.
